@@ -248,27 +248,6 @@ if command -v pipx &>/dev/null; then
   end_section "Python (pipx)"
 fi
 
-if command -v pip3 &>/dev/null; then
-  begin_section "Python (pip3)"
-  log "🐍 Updating user-scoped pip packages..."
-  run_step "pip3 upgrade pip (user)" pip3 install --upgrade pip --user || log_warning "Failed to upgrade pip"
-
-  outdated_packages=$(pip3 list --user --outdated --format=columns 2>/dev/null | tail -n +3 | awk '{print $1}' | tr '\n' ' ')
-  if [[ -n "$outdated_packages" ]]; then
-    if [[ "$DRY_RUN" -eq 1 ]]; then
-      log "[DRY-RUN] Would update Python packages: $outdated_packages"
-    else
-      echo "$outdated_packages" | xargs -n1 pip3 install --user -U >>"$LOG_FILE" 2>&1 || true
-      log "Updated Python packages: $outdated_packages"
-    fi
-  else
-    log "No outdated user Python packages"
-  fi
-  mark_result "Python (pip3)" "OK"
-  log_success "Python packages updated"
-  end_section "Python (pip3)"
-fi
-
 # === DDEV Updates ===
 if command -v ddev &>/dev/null; then
   begin_section "DDEV"
