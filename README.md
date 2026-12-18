@@ -14,7 +14,7 @@ This repository provides a single entrypoint script, `update.sh`, that updates c
 - Docker image cleanup
 - Composer self/global updates
 - Node.js ecosystem (`nvm`, `npm`, optional `yarn` and `pnpm`)
-- Python tooling (`pipx` or user-scoped `pip3`)
+- Python tooling (`pipx`)
 - DDEV
 - Lando
 - Terminus
